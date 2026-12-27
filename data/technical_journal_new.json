@@ -1,0 +1,44 @@
+{
+  "source": "Проверка обработчиков JavaScript в Node.js с имитацией DOM и хранилища. Не браузерные измерения и не пользовательские тесты.",
+  "checks": [
+    {
+      "scenario": "G1",
+      "outcome": "Успех"
+    },
+    {
+      "scenario": "U1",
+      "outcome": "Успех"
+    },
+    {
+      "scenario": "U2",
+      "outcome": "Успех"
+    },
+    {
+      "scenario": "U3",
+      "outcome": "Успех"
+    },
+    {
+      "scenario": "G2",
+      "outcome": "Успех"
+    },
+    {
+      "scenario": "G3",
+      "outcome": "Успех"
+    },
+    {
+      "scenario": "G4",
+      "outcome": "Успех"
+    },
+    {
+      "scenario": "G5",
+      "outcome": "Успех"
+    },
+    {
+      "scenario": "G6",
+      "outcome": "Успех"
+    }
+  ],
+  "new_manager_login": true,
+  "catalog_published": true,
+  "terms_published": true
+}

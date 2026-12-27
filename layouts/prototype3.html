@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Керамика — Мозаичная сетка</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --cell: 50px; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#f0f8ff; color:#2c3e50; }
+
+  .container {
+    position:relative; z-index:1; max-width:1200px; margin:0 auto; padding:50px 16px;
+    display:grid; grid-template-columns:repeat(12,1fr); gap:50px 24px;
+  }
+
+  /* ОБЪЕДИНЁННАЯ ШАПКА */
+  header {
+    grid-column:1/-1;
+    background:#2980b9;
+    border-radius:12px;
+    height:calc(var(--cell) * 2);
+    box-shadow:0 4px 10px rgba(0,0,0,0.05);
+  }
+  .header-inner {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 50px 24px;
+    height: 100%;
+    align-items: center;
+  }
+  .header-brand {
+    grid-column: span 4;
+    display: flex; align-items: center; height: 100%;
+    font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; white-space: nowrap;
+    color: #fff; padding-left: 50px;
+  }
+  .header-nav {
+    grid-column: span 8;
+    display: flex; align-items: center; justify-content: flex-end; gap: 50px; 
+    list-style: none; height: 100%; flex-wrap: wrap;
+    padding-right: 50px;
+  }
+  .header-nav li { display: flex; align-items: center; height: 100%; }
+  .header-nav a {
+    color: #fff; text-decoration: none; font-weight: 600; font-size: 1rem;
+    padding: 6px 0; border-bottom: 2px solid transparent;
+    transition: border-color 0.2s, opacity 0.2s; white-space: nowrap;
+  }
+  .header-nav a:hover { border-bottom-color: #fff; opacity: 0.9; }
+
+  footer {
+    grid-column:1/-1; background:#2980b9; color:#fff; padding:0;
+    border-radius:12px; text-align:center; height:calc(var(--cell) * 2);
+    display:flex; align-items:center; justify-content:center;
+  }
+
+  .card { background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 4px 10px rgba(0,0,0,0.05); display:flex; flex-direction:column; }
+  
+  /* Высоты кратны 50px для идеального совпадения с сеткой */
+  .card.big { grid-column:span 6; height:calc(var(--cell) * 8); position:relative; } /* 400px */
+  .card.big img { height:100%; width:100%; object-fit:cover; }
+  .card.big .info { position:absolute; bottom:0; left:0; right:0; background:rgba(41,128,185,0.9); color:#fff; padding:25px 50px; height:calc(var(--cell) * 3); } /* 150px */
+  
+  .card.small { grid-column:span 3; height:calc(var(--cell) * 8); } /* 400px */
+  .card.small img { height:calc(var(--cell) * 5); width:100%; object-fit:cover; } /* 250px */
+  .card.small .info { height:calc(var(--cell) * 3); padding:25px; text-align:center; display:flex; flex-direction:column; justify-content:center; } /* 150px */
+
+  .card.row3 { grid-column:span 4; height:calc(var(--cell) * 6); } /* 300px */
+  .card.row3 img { height:calc(var(--cell) * 3); width:100%; object-fit:cover; } /* 150px */
+  .card.row3 .info { height:calc(var(--cell) * 3); padding:25px; text-align:center; display:flex; flex-direction:column; justify-content:center; } /* 150px */
+
+  .card h3 { font-size:18px; color:#2980b9; line-height:25px; height:25px; margin-bottom:5px; }
+  .card p { line-height:25px; height: 25px; }
+  .card.big h3 { color:#fff; }
+
+  /* === СЕТКА === */
+  .grid-overlay { position:fixed; inset:0; z-index:9999; pointer-events:none; }
+  .grid-overlay .grid-inner { max-width:1200px; margin:0 auto; padding:0 16px; height:100%; display:grid; grid-template-columns:repeat(12,1fr); gap:50px 24px; }
+  .grid-overlay .grid-inner span { background:rgba(231,76,60,0.05); border-left:1px solid rgba(231,76,60,0.4); border-right:1px solid rgba(231,76,60,0.4); position:relative; }
+  .grid-overlay .grid-inner span::before { content:attr(data-col); position:absolute; top:5px; left:50%; transform:translateX(-50%); font-size:10px; color:#e74c3c; font-weight:bold; }
+  
+  .grid-overlay .horizontal-lines { 
+    position: fixed; 
+    top: 50px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: repeating-linear-gradient(to bottom, transparent, transparent calc(var(--cell) - 1px), rgba(231,76,60,0.6) calc(var(--cell) - 1px), rgba(231,76,60,0.6) var(--cell)); 
+  }
+  .grid-overlay.hidden { display:none; }
+  #toggleGrid { position:fixed; right:16px; bottom:16px; z-index:10000; padding:12px 24px; border:none; border-radius:8px; background:#2c3e50; color:#fff; cursor:pointer; font-weight:bold; }
+
+  @media (max-width:900px) {
+    header { height:auto; min-height:calc(var(--cell) * 2); }
+    .header-inner { display: flex; flex-direction: column; justify-content: center; padding: 25px 0; gap: 25px; }
+    .header-brand { height:auto; font-size:1.3rem; padding-left: 0; justify-content: center; }
+    .header-nav { height:auto; gap:25px; flex-wrap:wrap; justify-content:center; padding-right: 0; }
+    .header-nav li { height:auto; }
+  }
+  @media (max-width:768px) {
+    .card.big, .card.small, .card.row3 { grid-column:1/-1; height:auto; }
+    .card.small img, .card.row3 img, .card.big img { height:250px; }
+    .card.big .info, .card.small .info, .card.row3 .info { position:static; height:auto; min-height:100px; }
+    .card p { height: auto; }
+    footer { height:auto; min-height:calc(var(--cell) * 2); padding:25px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-overlay" id="grid">
+  <div class="horizontal-lines"></div>
+  <div class="grid-inner">
+    <span data-col="1"></span><span data-col="2"></span><span data-col="3"></span><span data-col="4"></span>
+    <span data-col="5"></span><span data-col="6"></span><span data-col="7"></span><span data-col="8"></span>
+    <span data-col="9"></span><span data-col="10"></span><span data-col="11"></span><span data-col="12"></span>
+  </div>
+</div>
+<button id="toggleGrid">Скрыть сетку</button>
+
+<div class="container">
+  <header>
+    <div class="header-inner">
+      <div class="header-brand">Керамика под заказ</div>
+      <ul class="header-nav">
+        <li><a href="#">Главная</a></li>
+        <li><a href="#">Каталог</a></li>
+        <li><a href="#">Портфолио</a></li>
+        <li><a href="#">Условия заказа</a></li>
+        <li><a href="#">Контакты</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="card big">
+    <img src="images/4img.jpg" alt="Кошки-солонки">
+    <div class="info">
+      <h3>Хит продаж — фигурки кошек</h3>
+      <p>Ручная роспись, глазурь. Партия от 50 шт.</p>
+    </div>
+  </div>
+  
+  <div class="card small">
+    <img src="images/1img.jpg" alt="Ложки">
+    <div class="info">
+      <h3>Ложки-цветы</h3>
+      <p>Партия 100–500 шт.</p>
+    </div>
+  </div>
+  
+  <div class="card small">
+    <img src="images/5img.jpg" alt="Тарелки">
+    <div class="info">
+      <h3>Тарелки</h3>
+      <p>18–27 см, 100–500 шт.</p>
+    </div>
+  </div>
+
+  <div class="card row3">
+    <img src="images/2img.jpg" alt="Пиалы">
+    <div class="info"><h3>Пиалы</h3><p>100–400 шт.</p></div>
+  </div>
+  <div class="card row3">
+    <img src="images/3img.jpg" alt="Кружка с котом">
+    <div class="info"><h3>Кружки</h3><p>Под бренд заказчика</p></div>
+  </div>
+  <div class="card row3">
+    <img src="images/6img.jpg" alt="Кружка Муми-тролль">
+    <div class="info"><h3>Наборы</h3><p>50–200 компл.</p></div>
+  </div>
+
+  <footer><p>Керамическая мастерская © 2026</p></footer>
+</div>
+
+<script>
+  const btn = document.getElementById('toggleGrid');
+  const grid = document.getElementById('grid');
+  btn.addEventListener('click', () => {
+    grid.classList.toggle('hidden');
+    btn.textContent = grid.classList.contains('hidden') ? 'Показать сетку' : 'Скрыть сетку';
+  });
+</script>
+
+</body>
+</html>

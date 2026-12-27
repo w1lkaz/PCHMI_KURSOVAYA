@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Керамика под заказ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script src="journal.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="#home">Керамика под заказ</a>
+    <nav id="clientNav">
+      <a href="#catalog">Каталог</a>
+      <a href="#portfolio">Портфолио</a>
+      <a href="#terms">Условия</a>
+      <a href="#calc">Расчёт стоимости</a>
+      <a href="#order">Заявка</a>
+      <a href="#myOrders">Мои заказы</a>
+    </nav>
+    <a href="#account">Профиль</a>
+  </header>
+  <section id="account">
+    <div class="section-title"><h2>Вход в систему</h2><span id="sessionLabel" class="tag"></span></div>
+    <p class="muted">Учебная система: роли и данные хранятся только в браузере. Используйте демонстрационные учётные записи.</p>
+    <form id="loginForm" class="controls">
+      <label>Логин<input id="login" required autocomplete="off" placeholder="client"></label>
+      <label>Пароль<input id="password" type="password" required autocomplete="off" placeholder="1234"></label>
+      <button>Войти</button><button type="button" id="logout" class="secondary">Выйти</button>
+    </form>
+    <div class="role-buttons">
+      <button type="button" class="secondary demoLogin" data-login="client">Клиент</button>
+      <button type="button" class="secondary demoLogin" data-login="manager">Менеджер</button>
+      <button type="button" class="secondary demoLogin" data-login="admin">Администратор</button>
+    </div>
+    <p id="accountStatus" class="status" role="status"></p>
+  </section>
+  <div id="clientView">
+    <section id="home">
+      <h1>Авторская керамическая посуда</h1>
+      <div class="hero"><img src="layouts/images/5img.jpg" alt="Синие тарелки"><div>
+        <p>Тарелки, кружки, пиалы и наборы малыми партиями. Фарфор, фаянс, шамотная керамика.</p>
+        <p>Глазурь, ручная роспись, декаль с логотипом заказчика.</p>
+        <a class="button" href="#catalog">Смотреть каталог</a>
+      </div></div>
+    </section>
+    <section id="catalog">
+      <h2>Каталог изделий</h2>
+      <form id="searchForm" class="controls">
+        <label>Поиск<input id="query" type="search" placeholder="Например, кружки"></label>
+        <label>Материал<select id="filterMaterial"><option value="">Все</option><option>Фаянс</option><option>Фарфор</option><option>Шамот</option></select></label>
+        <label>Вид изделия<select id="filterProduct"><option value="">Все</option><option>Кружки</option><option>Тарелки</option><option>Пиалы и миски</option><option>Чайные пары</option><option>Другое</option></select></label>
+        <button>Найти</button><button id="resetSearch" type="button" class="secondary">Сбросить</button>
+      </form>
+      <p id="searchStatus" aria-live="polite"></p>
+      <div id="cards" class="cards"></div>
+      <div id="picked" class="status" role="status"></div>
+      <div id="productDetails"></div>
+    </section>
+    <section id="portfolio"><h2>Портфолио</h2><div class="cards" id="portfolioCards"></div></section>
+    <section id="terms"><h2>Условия заказа</h2><p id="termsText"></p><p>Стоимость и срок зависят от изделия, материала, тиража и декора.</p><a class="button" href="#customOrder">Индивидуальный заказ</a></section>
+    <section id="calc">
+      <h2>Расчёт стоимости</h2>
+      <form id="calcForm" class="controls">
+        <label>Изделие<select id="product"></select></label>
+        <label>Материал<select id="material"><option>Фаянс</option><option>Фарфор</option><option>Шамот</option></select></label>
+        <label>Тираж, шт.<input id="qty" type="number" min="50" max="500" step="1" value="50" required></label>
+        <label>Декор<select id="decor"><option value="0">Без декора</option><option value="80">Деколь</option><option value="150">Роспись</option></select></label>
+        <button>Рассчитать</button>
+      </form>
+      <div id="price" class="status" aria-live="polite"></div>
+      <small>Учебная калькуляция; цена предварительная.</small>
+    </section>
+    <section id="order">
+      <h2>Оформление заявки</h2><p id="orderSummary">Сначала рассчитайте стоимость партии.</p>
+      <form id="orderForm" class="controls">
+        <label>Имя<input id="client" required placeholder="Иван"></label>
+        <label>Почта<input id="email" type="email" required placeholder="test@example.com"></label>
+        <label>Комментарий<input id="comment" placeholder="Пожелания к заказу"></label>
+        <button>Отправить заявку</button>
+      </form>
+      <div id="confirmation" class="status" role="status"></div>
+    </section>
+    <section id="customOrder">
+      <h2>Индивидуальный заказ</h2>
+      <form id="customForm">
+        <div class="controls">
+          <label>Изделие<input id="customProduct" required placeholder="Тарелки"></label>
+          <label>Материал<select id="customMaterial"><option>Фаянс</option><option>Фарфор</option><option>Шамот</option></select></label>
+          <label>Количество<input id="customQty" type="number" min="50" max="500" value="100" required></label>
+        </div>
+        <div class="controls">
+          <label>Имя<input id="customName" required></label>
+          <label>Почта<input id="customEmail" type="email" required></label>
+          <label>Эскиз (JPG, PNG, PDF до 700 КБ)<input id="customSketch" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" required></label>
+        </div>
+        <label>Описание заказа<textarea id="customComment" required placeholder="Размеры, рисунок, требования"></textarea></label>
+        <button>Отправить индивидуальный заказ</button>
+      </form>
+      <div id="customStatus" class="status" role="status"></div>
+    </section>
+    <section id="myOrders"><h2>Мои заказы</h2><p id="ordersInfo"></p><div id="myOrderList"></div></section>
+  </div>
+  <div id="managerView" hidden>
+    <section id="managerOrders">
+      <h1>Рабочее место менеджера</h1>
+      <form id="managerFilter" class="controls">
+        <label>Статус<select id="managerFilterStatus"><option value="">Все</option><option>Новая</option><option>Требует уточнения</option><option>Согласовано</option><option>В работе</option><option>Выполнено</option></select></label>
+        <label>Поиск заявки<input id="managerQuery" placeholder="Номер или изделие"></label><button>Найти</button>
+      </form>
+      <div id="managerList"></div>
+    </section>
+    <section id="managerDetail" hidden>
+      <h2>Карточка заявки</h2><div id="managerOrderInfo"></div>
+      <form id="managerForm">
+        <div class="controls">
+          <label>Стоимость, руб.<input id="managerPrice" type="number" min="0" step="1" required></label>
+          <label>Срок, рабочих дней<input id="managerDays" type="number" min="1" step="1" required></label>
+          <label>Статус<select id="managerStatus"><option>Новая</option><option>Требует уточнения</option><option>Согласовано</option><option>В работе</option><option>Выполнено</option></select></label>
+        </div>
+        <label>Сообщение клиенту<textarea id="managerMessage" placeholder="Например, уточните размеры изделия"></textarea></label>
+        <button>Сохранить изменения</button>
+      </form><p id="managerResult" class="status" role="status"></p>
+    </section>
+  </div>
+  <div id="adminView" hidden>
+    <section><h1>Панель администратора</h1><h2>Управление каталогом</h2><div id="adminCatalog"></div><button id="addProduct" type="button">Добавить изделие</button></section>
+    <section id="productEditor" hidden><h2 id="editorHeading">Карточка изделия</h2>
+      <form id="productForm">
+        <div class="controls">
+          <label>Название<input id="adminProductName" required></label>
+          <label>Категория<select id="adminCategory"><option>Кружки</option><option>Тарелки</option><option>Пиалы и миски</option><option>Чайные пары</option><option>Другое</option></select></label>
+          <label>Базовая цена, руб.<input id="adminPrice" type="number" required min="1" step="1"></label>
+          <label>Материал<select id="adminMaterial"><option>Фаянс</option><option>Фарфор</option><option>Шамот</option><option>Все материалы</option></select></label>
+        </div>
+        <label>Описание<textarea id="adminDescription" required></textarea></label>
+        <label>Фото (до 700 КБ)<input id="adminPhoto" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <p id="photoName" class="muted"></p>
+        <button>Сохранить и опубликовать</button>
+      </form><p id="productResult" class="status" role="status"></p>
+    </section>
+    <section id="adminTerms"><h2>Страницы — условия заказа</h2><form id="termsForm" class="controls">
+      <label>Минимальная партия<input id="minQty" type="number" min="1" max="500" required></label><label>Условия доставки и изготовления<input id="termsNote" required></label><button>Сохранить и опубликовать</button>
+      </form><p id="termsResult" class="status" role="status"></p></section>
+    <section id="adminUsers"><h2>Пользователи и роли</h2><div id="userList"></div>
+      <form id="userForm" class="controls">
+        <label>Имя<input id="newUserName" required></label>
+        <label>Логин<input id="newLogin" required pattern="[A-Za-z0-9_]+" autocomplete="off"></label>
+        <label>Учебный пароль<input id="newPassword" required type="password" minlength="4" autocomplete="off"></label>
+        <label>Роль<select id="newRole"><option value="manager">Менеджер</option><option value="client">Клиент</option><option value="admin">Администратор</option></select></label>
+        <button>Создать запись</button>
+      </form><p id="userResult" class="status" role="status"></p>
+    </section>
+  </div>
+  <details id="survey"><summary>Анкета после тестирования</summary>
+    <p>Оценка удобства. Заполняют реальные участники после прохождения заданий.</p>
+    <form id="surveyForm">
+      <h2>SUS</h2><p>От 1 (полностью не согласен) до 5 (полностью согласен).</p><div id="susQuestions"></div>
+      <h2>Другие оценки</h2><div id="otherQuestions"></div>
+      <button>Сохранить анкету</button><span id="surveyResult" role="status"></span>
+    </form>
+  </details>
+  <details id="testing"><summary>Журнал тестирования</summary>
+    <p>Выберите сценарий и нажмите «Начать». Выполните задание и нажмите «Завершить». Журнал сохраняет события, время и результат; контакты не записываются.</p>
+    <div class="controls"><label>Сценарий<select id="testScenario">
+      <optgroup label="GOMS (ЛР6)"><option value="G1">G1 — заказ 50 кружек</option><option value="G2">G2 — индивидуальный заказ и статус</option><option value="G3">G3 — согласование заявки</option><option value="G4">G4 — уточнение эскиза</option><option value="G5">G5 — обновление цен и условий</option><option value="G6">G6 — новое изделие и менеджер</option></optgroup>
+      <optgroup label="UX (ЛР8)"><option value="U1">U1 — найти кружки</option><option value="U2">U2 — рассчитать 50 кружек</option><option value="U3">U3 — оформить заявку</option></optgroup>
+    </select></label>
+    <button id="testStart" type="button">Начать</button><button id="testFinish" type="button">Завершить</button><button id="testAbort" type="button" class="secondary">Прервать</button><button id="testExport" type="button" class="secondary">Скачать JSON</button></div>
+    <p id="taskText" class="muted"></p><div id="testStatus" class="status" role="status"></div><div id="journalTable"></div>
+  </details>
+  <footer><span>Керамическая мастерская · учебный проект</span><a href="ui/lab7.html" target="_blank" rel="noopener">UI-метрики (ЛР7)</a><button class="secondary" id="resetData" type="button">Сбросить демонстрационные данные</button></footer>
+</main>
+</body>
+</html>

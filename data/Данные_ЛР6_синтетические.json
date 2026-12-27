@@ -1,0 +1,880 @@
+{
+  "metadata": {
+    "lab": 6,
+    "topic": "Оценка эффективности интерфейса сайта керамической мастерской",
+    "synthetic": true,
+    "notice": "Синтетические (вымышленные) данные, созданные для демонстрации расчётов. Реальные люди не опрашивались и не выполняли тесты.",
+    "participant_count": 10,
+    "scenario_count": 6,
+    "time_unit": "s",
+    "seed": 606,
+    "alpha": 0.05,
+    "degrees_of_freedom": 9,
+    "critical_t_two_sided": 2.262157162798205,
+    "device_note": "Условное выполнение настольного прототипа; для мобильного сценария условно приняты те же длительности операторов."
+  },
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "Оформление заказа на партию изделий",
+      "role": "Клиент",
+      "goms_seconds": 72.82,
+      "test_task": "Заказать 50 керамических кружек из фарфора. Начало: открыта главная страница. Конец: получено подтверждение заявки.",
+      "goms_steps": [
+        {
+          "step": 1,
+          "description": "Открыть каталог",
+          "operators": "H M P BB W(2)",
+          "seconds": 4.9
+        },
+        {
+          "step": 2,
+          "description": "Задать два фильтра и показать результаты",
+          "operators": "M 5·(P BB) W(1)",
+          "seconds": 8.7
+        },
+        {
+          "step": 3,
+          "description": "Открыть карточку кружки и прочитать описание",
+          "operators": "P BB W(1) M(8)",
+          "seconds": 10.3
+        },
+        {
+          "step": 4,
+          "description": "Перейти к калькулятору, выбрать материал и ввести 50",
+          "operators": "M 4·(P BB) H T(2) H",
+          "seconds": 7.76
+        },
+        {
+          "step": 5,
+          "description": "Рассчитать цену и срок, изучить результат",
+          "operators": "P BB W(2) M(6)",
+          "seconds": 9.3
+        },
+        {
+          "step": 6,
+          "description": "Открыть заявку, заполнить три поля",
+          "operators": "M P BB W(1) P BB H T(67) H",
+          "seconds": 24.36
+        },
+        {
+          "step": 7,
+          "description": "Отправить заявку и прочитать подтверждение",
+          "operators": "M P BB W(2) M(3)",
+          "seconds": 7.5
+        }
+      ],
+      "synthetic_mean_offset_seconds": 1.6,
+      "synthetic_standard_deviation_seconds": 5.0
+    },
+    {
+      "id": 2,
+      "title": "Индивидуальный заказ и проверка статуса",
+      "role": "Клиент",
+      "goms_seconds": 106.32,
+      "test_task": "Заказать индивидуальную партию 100 тарелок по эскизу. Начало: открыта главная страница. Конец: отправлен вопрос по статусу «Требует уточнения».",
+      "goms_steps": [
+        {
+          "step": 1,
+          "description": "Открыть портфолио, пролистать, изучить изделия",
+          "operators": "H M P BB W(2) S M(10)",
+          "seconds": 15.3
+        },
+        {
+          "step": 2,
+          "description": "Открыть условия и изучить их",
+          "operators": "P BB W(1) M(8)",
+          "seconds": 10.3
+        },
+        {
+          "step": 3,
+          "description": "Открыть индивидуальный заказ, заполнить форму",
+          "operators": "M P BB W(1) P BB H T(74) H",
+          "seconds": 26.32
+        },
+        {
+          "step": 4,
+          "description": "Прикрепить эскиз из подготовленной папки",
+          "operators": "M 3·(P BB) W(2)",
+          "seconds": 7.1
+        },
+        {
+          "step": 5,
+          "description": "Отправить заявку, прочитать подтверждение",
+          "operators": "M P BB W(2) M(3)",
+          "seconds": 7.5
+        },
+        {
+          "step": 6,
+          "description": "Во втором сеансе открыть вход, ввести данные и войти",
+          "operators": "M 2·(P BB) H T(23) H P BB W(2)",
+          "seconds": 14.34
+        },
+        {
+          "step": 7,
+          "description": "Открыть «Мои заказы», выбрать заказ и прочитать статус",
+          "operators": "2·(P BB) W(1) M(5)",
+          "seconds": 8.6
+        },
+        {
+          "step": 8,
+          "description": "Открыть связь, написать вопрос, отправить",
+          "operators": "M 2·(P BB) H T(32) H P BB W(2)",
+          "seconds": 16.86
+        }
+      ],
+      "synthetic_mean_offset_seconds": 8.5,
+      "synthetic_standard_deviation_seconds": 12.0
+    },
+    {
+      "id": 3,
+      "title": "Согласование новой заявки",
+      "role": "Менеджер",
+      "goms_seconds": 45.46,
+      "test_task": "Согласовать заявку на 50 кружек: установить цену 25 000 руб. и срок 20 рабочих дней. Начало: менеджер авторизован. Конец: сохранён статус «Согласовано».",
+      "goms_steps": [
+        {
+          "step": 1,
+          "description": "Открыть список входящих заявок",
+          "operators": "H M P BB W(2)",
+          "seconds": 4.9
+        },
+        {
+          "step": 2,
+          "description": "Выбрать статус «Новая» и нужную заявку",
+          "operators": "M 3·(P BB) W(1)",
+          "seconds": 6.1
+        },
+        {
+          "step": 3,
+          "description": "Изучить параметры заказа",
+          "operators": "M(12)",
+          "seconds": 12
+        },
+        {
+          "step": 4,
+          "description": "Скорректировать стоимость и срок",
+          "operators": "M P BB H T(5) H P BB H T(2) H",
+          "seconds": 7.36
+        },
+        {
+          "step": 5,
+          "description": "Проверить изменённые значения",
+          "operators": "M(5)",
+          "seconds": 5
+        },
+        {
+          "step": 6,
+          "description": "Установить статус «Согласовано»",
+          "operators": "M 2·(P BB)",
+          "seconds": 3.8
+        },
+        {
+          "step": 7,
+          "description": "Сохранить, проверить сообщение об уведомлении",
+          "operators": "P BB W(2) M(3)",
+          "seconds": 6.3
+        }
+      ],
+      "synthetic_mean_offset_seconds": 0.8,
+      "synthetic_standard_deviation_seconds": 5.5
+    },
+    {
+      "id": 4,
+      "title": "Запрос уточнения заявки",
+      "role": "Менеджер",
+      "goms_seconds": 61.3,
+      "test_task": "Найти заявку на тарелки, проверить эскиз и запросить недостающие размеры. Начало: менеджер авторизован. Конец: сообщение отправлено, статус сохранён.",
+      "goms_steps": [
+        {
+          "step": 1,
+          "description": "Открыть список и карточку заявки",
+          "operators": "H M P BB W(2) P BB W(1)",
+          "seconds": 7.2
+        },
+        {
+          "step": 2,
+          "description": "Открыть прикреплённый эскиз и проверить размеры",
+          "operators": "M P BB W(2) M(14)",
+          "seconds": 18.5
+        },
+        {
+          "step": 3,
+          "description": "Вернуться к карточке",
+          "operators": "P BB",
+          "seconds": 1.3
+        },
+        {
+          "step": 4,
+          "description": "Выбрать статус «Требует уточнения»",
+          "operators": "M 2·(P BB)",
+          "seconds": 3.8
+        },
+        {
+          "step": 5,
+          "description": "Составить и ввести сообщение",
+          "operators": "M P BB H T(45) H",
+          "seconds": 15.9
+        },
+        {
+          "step": 6,
+          "description": "Проверить текст, отправить сообщение",
+          "operators": "M(5) P BB W(2)",
+          "seconds": 8.3
+        },
+        {
+          "step": 7,
+          "description": "Сохранить статус и проверить подтверждение",
+          "operators": "P BB W(2) M(3)",
+          "seconds": 6.3
+        }
+      ],
+      "synthetic_mean_offset_seconds": 1.8,
+      "synthetic_standard_deviation_seconds": 6.0
+    },
+    {
+      "id": 5,
+      "title": "Обновление цен и условий заказа",
+      "role": "Администратор",
+      "goms_seconds": 54.32,
+      "test_task": "Изменить цены кружек и тарелок на 500 и 650 руб.; обновить минимальную партию на 100 штук. Начало: администратор авторизован. Конец: изменения опубликованы.",
+      "goms_steps": [
+        {
+          "step": 1,
+          "description": "Открыть управление каталогом",
+          "operators": "H M P BB W(2)",
+          "seconds": 4.9
+        },
+        {
+          "step": 2,
+          "description": "Выбрать кружки и обновить цену",
+          "operators": "M 2·(P BB) H T(3) H P BB W(1)",
+          "seconds": 7.74
+        },
+        {
+          "step": 3,
+          "description": "Выбрать тарелки и обновить цену",
+          "operators": "M 2·(P BB) H T(3) H P BB W(1)",
+          "seconds": 7.74
+        },
+        {
+          "step": 4,
+          "description": "Открыть раздел страниц и «Условия заказа»",
+          "operators": "M 2·(P BB) W(1)",
+          "seconds": 4.8
+        },
+        {
+          "step": 5,
+          "description": "Изучить текущие условия",
+          "operators": "M(6)",
+          "seconds": 6
+        },
+        {
+          "step": 6,
+          "description": "Отредактировать условие о минимальной партии",
+          "operators": "M P BB H T(33) H",
+          "seconds": 12.54
+        },
+        {
+          "step": 7,
+          "description": "Сохранить и опубликовать",
+          "operators": "P BB W(1) P BB W(2)",
+          "seconds": 5.6
+        },
+        {
+          "step": 8,
+          "description": "Проверить результат публикации",
+          "operators": "M(5)",
+          "seconds": 5
+        }
+      ],
+      "synthetic_mean_offset_seconds": 2.1,
+      "synthetic_standard_deviation_seconds": 5.0
+    },
+    {
+      "id": 6,
+      "title": "Добавление изделия и нового менеджера",
+      "role": "Администратор",
+      "goms_seconds": 86.78,
+      "test_task": "Добавить изделие «Пиала» с фото, материалом и ценой; создать учётную запись менеджера. Начало: администратор авторизован. Конец: изделие опубликовано, роль назначена.",
+      "goms_steps": [
+        {
+          "step": 1,
+          "description": "Открыть каталог и создать новое изделие",
+          "operators": "H M P BB W(2) P BB",
+          "seconds": 6.2
+        },
+        {
+          "step": 2,
+          "description": "Ввести название, описание и цену",
+          "operators": "M P BB H T(80) H",
+          "seconds": 25.7
+        },
+        {
+          "step": 3,
+          "description": "Выбрать материал и загрузить фотографию",
+          "operators": "M 5·(P BB) W(3)",
+          "seconds": 10.7
+        },
+        {
+          "step": 4,
+          "description": "Проверить карточку, сохранить и опубликовать",
+          "operators": "M(8) P BB W(1) P BB W(2)",
+          "seconds": 13.6
+        },
+        {
+          "step": 5,
+          "description": "Перейти в раздел «Пользователи», создать запись",
+          "operators": "M P BB W(1) P BB",
+          "seconds": 4.8
+        },
+        {
+          "step": 6,
+          "description": "Заполнить данные учётной записи",
+          "operators": "M P BB H T(36) H",
+          "seconds": 13.38
+        },
+        {
+          "step": 7,
+          "description": "Назначить роль «Менеджер» и права на заявки",
+          "operators": "M 3·(P BB)",
+          "seconds": 5.1
+        },
+        {
+          "step": 8,
+          "description": "Сохранить запись и проверить результат",
+          "operators": "P BB W(2) M(4)",
+          "seconds": 7.3
+        }
+      ],
+      "synthetic_mean_offset_seconds": 10.5,
+      "synthetic_standard_deviation_seconds": 9.0
+    }
+  ],
+  "participants": [
+    {
+      "participant_id": "P01",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 74,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 115,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 50,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 69,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 52,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 96,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P02",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 73,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 102,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 51,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 63,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 56,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 85,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P03",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 71,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 125,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 43,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 68,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 49,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 89,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P04",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 68,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 122,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 43,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 66,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 46,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 96,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P05",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 78,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 89,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 46,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 65,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 52,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 106,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P06",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 79,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 130,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 43,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 64,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 52,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 101,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P07",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 80,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 122,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 52,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 65,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 55,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 80,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P08",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 84,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 118,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 42,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 49,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 56,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 93,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P09",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 74,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 117,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 52,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 56,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 60,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 107,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "participant_id": "P10",
+      "simulated": true,
+      "results": [
+        {
+          "scenario_id": 1,
+          "duration_seconds": 74,
+          "completed": true
+        },
+        {
+          "scenario_id": 2,
+          "duration_seconds": 100,
+          "completed": true
+        },
+        {
+          "scenario_id": 3,
+          "duration_seconds": 49,
+          "completed": true
+        },
+        {
+          "scenario_id": 4,
+          "duration_seconds": 77,
+          "completed": true
+        },
+        {
+          "scenario_id": 5,
+          "duration_seconds": 52,
+          "completed": true
+        },
+        {
+          "scenario_id": 6,
+          "duration_seconds": 109,
+          "completed": true
+        }
+      ]
+    }
+  ],
+  "statistics": [
+    {
+      "scenario_id": 1,
+      "n": 10,
+      "mean_seconds": 75.5,
+      "squared_deviations": [
+        2.25,
+        6.25,
+        20.25,
+        56.25,
+        6.25,
+        12.25,
+        20.25,
+        72.25,
+        2.25,
+        2.25
+      ],
+      "sum_squared_deviations": 200.5,
+      "sample_variance_seconds_squared": 22.27777777777778,
+      "sample_sd_seconds": 4.719934086168766,
+      "standard_error_seconds": 1.4925742118158742,
+      "t_observed": 1.7955556104238888,
+      "ci_95_seconds": [
+        72.12356255573283,
+        78.87643744426717
+      ],
+      "reject_null_hypothesis": false
+    },
+    {
+      "scenario_id": 2,
+      "n": 10,
+      "mean_seconds": 114,
+      "squared_deviations": [
+        1,
+        144,
+        121,
+        64,
+        625,
+        256,
+        64,
+        16,
+        9,
+        196
+      ],
+      "sum_squared_deviations": 1496,
+      "sample_variance_seconds_squared": 166.22222222222223,
+      "sample_sd_seconds": 12.892719737209145,
+      "standard_error_seconds": 4.077035960378842,
+      "t_observed": 1.8837214276830598,
+      "ci_95_seconds": [
+        104.77710389924314,
+        123.22289610075686
+      ],
+      "reject_null_hypothesis": false
+    },
+    {
+      "scenario_id": 3,
+      "n": 10,
+      "mean_seconds": 47.1,
+      "squared_deviations": [
+        8.41,
+        15.21,
+        16.81,
+        16.81,
+        1.21,
+        16.81,
+        24.01,
+        26.01,
+        24.01,
+        3.61
+      ],
+      "sum_squared_deviations": 152.9,
+      "sample_variance_seconds_squared": 16.988888888888887,
+      "sample_sd_seconds": 4.121757985239901,
+      "standard_error_seconds": 1.3034143197344767,
+      "t_observed": 1.258233836447409,
+      "ci_95_seconds": [
+        44.151471960518904,
+        50.0485280394811
+      ],
+      "reject_null_hypothesis": false
+    },
+    {
+      "scenario_id": 4,
+      "n": 10,
+      "mean_seconds": 64.2,
+      "squared_deviations": [
+        23.04,
+        1.44,
+        14.44,
+        3.24,
+        0.64,
+        0.04,
+        0.64,
+        231.04,
+        67.24,
+        163.84
+      ],
+      "sum_squared_deviations": 505.59999999999997,
+      "sample_variance_seconds_squared": 56.17777777777778,
+      "sample_sd_seconds": 7.495183638696105,
+      "standard_error_seconds": 2.3701851779508236,
+      "t_observed": 1.2235330922570535,
+      "ci_95_seconds": [
+        58.83826862254041,
+        69.5617313774596
+      ],
+      "reject_null_hypothesis": false
+    },
+    {
+      "scenario_id": 5,
+      "n": 10,
+      "mean_seconds": 53,
+      "squared_deviations": [
+        1,
+        9,
+        16,
+        49,
+        1,
+        1,
+        4,
+        9,
+        49,
+        1
+      ],
+      "sum_squared_deviations": 140,
+      "sample_variance_seconds_squared": 15.555555555555555,
+      "sample_sd_seconds": 3.9440531887330774,
+      "standard_error_seconds": 1.247219128924647,
+      "t_observed": -1.0583545179732008,
+      "ci_95_seconds": [
+        50.17859431392417,
+        55.82140568607583
+      ],
+      "reject_null_hypothesis": false
+    },
+    {
+      "scenario_id": 6,
+      "n": 10,
+      "mean_seconds": 96.2,
+      "squared_deviations": [
+        0.04,
+        125.44,
+        51.84,
+        0.04,
+        96.04,
+        23.04,
+        262.44,
+        10.24,
+        116.64,
+        163.84
+      ],
+      "sum_squared_deviations": 849.6,
+      "sample_variance_seconds_squared": 94.4,
+      "sample_sd_seconds": 9.715966241192895,
+      "standard_error_seconds": 3.072458299147443,
+      "t_observed": 3.0659488535984027,
+      "ci_95_seconds": [
+        89.24961645118482,
+        103.15038354881519
+      ],
+      "reject_null_hypothesis": true
+    }
+  ]
+}

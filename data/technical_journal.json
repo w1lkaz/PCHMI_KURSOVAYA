@@ -1,0 +1,106 @@
+{
+  "source": "Автоматизированная функциональная проверка браузера; не испытания с людьми",
+  "runs": [
+    {
+      "id": 1,
+      "scenario": "U1",
+      "started_at": "2026-12-18T06:44:53.877Z",
+      "events": [
+        {
+          "time_ms": 0,
+          "event": "start"
+        },
+        {
+          "time_ms": 1,
+          "event": "search",
+          "query": "кружки",
+          "count": 1
+        },
+        {
+          "time_ms": 1,
+          "event": "select",
+          "product": "Кружки"
+        },
+        {
+          "time_ms": 490,
+          "event": "finish",
+          "outcome": "Успех"
+        }
+      ],
+      "outcome": "Успех",
+      "duration_ms": 490
+    },
+    {
+      "id": 2,
+      "scenario": "U2",
+      "started_at": "2026-12-18T06:44:54.371Z",
+      "events": [
+        {
+          "time_ms": 0,
+          "event": "start"
+        },
+        {
+          "time_ms": 43,
+          "event": "calculation",
+          "product": "Кружки",
+          "material": "Фарфор",
+          "quantity": 50,
+          "total": 25000,
+          "correct": true
+        },
+        {
+          "time_ms": 506,
+          "event": "finish",
+          "outcome": "Успех"
+        }
+      ],
+      "outcome": "Успех",
+      "duration_ms": 506
+    },
+    {
+      "id": 3,
+      "scenario": "U3",
+      "started_at": "2026-12-18T06:44:54.877Z",
+      "events": [
+        {
+          "time_ms": 0,
+          "event": "start"
+        },
+        {
+          "time_ms": 0,
+          "event": "search",
+          "query": "кружки",
+          "count": 1
+        },
+        {
+          "time_ms": 0,
+          "event": "select",
+          "product": "Кружки"
+        },
+        {
+          "time_ms": 0,
+          "event": "calculation",
+          "product": "Кружки",
+          "material": "Фарфор",
+          "quantity": 50,
+          "total": 25000,
+          "correct": true
+        },
+        {
+          "time_ms": 12,
+          "event": "order",
+          "accepted": true,
+          "result": "Заявка принята. Кружки, 50 шт., 25 000 руб. (демо)"
+        },
+        {
+          "time_ms": 481,
+          "event": "finish",
+          "outcome": "Успех"
+        }
+      ],
+      "outcome": "Успех",
+      "duration_ms": 481
+    }
+  ],
+  "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) QtWebEngine/5.15.2 Chrome/83.0.4103.122 Safari/537.36"
+}
